@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GattiMedia – Social Media für Gastronomie</title>
+    <meta name="description" content="GattiMedia hilft Restaurants, Cafés und Gastronomie-Betrieben dabei, mit professionellem Content auf Instagram & TikTok mehr Gäste zu gewinnen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+
+        /* =========================================
+           DESIGN TOKENS
+        ========================================= */
+        :root {
+            --bg:              #0a0a0f;
+            --bg-raised:       #0d0d16;
+            --bg-card:         rgba(255, 255, 255, 0.04);
+            --bg-card-hover:   rgba(255, 255, 255, 0.065);
+            --border:          rgba(255, 255, 255, 0.08);
+            --border-hover:    rgba(74, 58, 255, 0.45);
+            --accent:          #4A3AFF;
+            --accent-dim:      rgba(74, 58, 255, 0.12);
+            --accent-glow:     rgba(74, 58, 255, 0.28);
+            --text:            #eeeef2;
+            --text-muted:      #7e7e94;
+            --text-faint:      #46465a;
+            --radius:          14px;
+            --radius-lg:       22px;
+            --nav-h:           72px;
+            --max-w:           1100px;
+            --py:              96px;
+            --ease:            cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* =========================================
+           RESET & BASE
+        ========================================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+            opacity: 0.022;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        ::selection { background: rgba(74, 58, 255, 0.3); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           UTILITIES
+        ========================================= */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .label {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -0.035em;
+            color: var(--text);
+        }
+
+        .lead {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            max-width: 520px;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s var(--ease);
+            border: none;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #3d30e0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(74, 58, 255, 0.38);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .btn-lg {
+            padding: 16px 34px;
+            font-size: 0.97rem;
+            border-radius: 12px;
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        #nav {
+            position: fixed;
+            inset: 0 0 auto;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .nav-logo {
+            font-size: 1.22rem;
+            font-weight: 900;
+            letter-spacing: -0.045em;
+            color: var(--text);
+        }
+        .nav-logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-btn { padding: 9px 18px; font-size: 0.88rem; }
+
+        /* Hamburger */
+        .ham {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .ham span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.22s var(--ease);
+        }
+        .ham.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .ham.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .ham.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile drawer */
+        #nav-drawer {
+            display: none;
+            position: fixed;
+            top: var(--nav-h);
+            inset: auto 0 0;
+            background: rgba(10, 10, 15, 0.97);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 28px 28px;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 99;
+        }
+        #nav-drawer.is-open { display: flex; }
+        #nav-drawer a {
+            padding: 15px 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            transition: color 0.2s;
+        }
+        #nav-drawer a:last-of-type { border: none; }
+        #nav-drawer a:hover { color: var(--text); }
+        #nav-drawer .btn { margin-top: 14px; width: 100%; justify-content: center; }
+
+        /* =========================================
+           HERO
+        ========================================= */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-h);
+            overflow: hidden;
+        }
+
+        .hero-glow-1 {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 700px;
+            background: radial-gradient(ellipse at center top, rgba(74, 58, 255, 0.13) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-glow-2 {
+            position: absolute;
+            bottom: -100px;
+            right: -150px;
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(ellipse, rgba(74, 58, 255, 0.055) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero-body {
+            position: relative;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 28px 110px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 18px;
+            border-radius: 100px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(74, 58, 255, 0.22);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(168, 158, 255, 0.92);
+            margin-bottom: 36px;
+        }
+        .hero-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: blink 2.2s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .hero-h1 {
+            font-size: clamp(2.3rem, 5.5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            color: #fff;
+            margin-bottom: 26px;
+        }
+        .hero-h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.32);
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 1.9vw, 1.15rem);
+            color: var(--text-muted);
+            line-height: 1.78;
+            max-width: 570px;
+            margin: 0 auto 44px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border) 30%, rgba(74,58,255,0.2) 50%, var(--border) 70%, transparent 100%);
+        }
+
+        /* =========================================
+           SECTION SHARED
+        ========================================= */
+        .section { padding: var(--py) 0; }
+
+        .s-head {
+            margin-bottom: 52px;
+        }
+        .s-head .h2 { margin-top: 4px; margin-bottom: 16px; }
+
+        /* =========================================
+           LEISTUNGEN
+        ========================================= */
+        #leistungen { background: var(--bg); }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .svc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.22s var(--ease),
+                        background 0.22s var(--ease),
+                        transform 0.22s var(--ease),
+                        box-shadow 0.22s var(--ease);
+        }
+        .svc::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(74, 58, 255, 0), transparent);
+            transition: background 0.3s;
+        }
+        .svc:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 48px rgba(0,0,0,0.25), 0 0 0 1px rgba(74,58,255,0.07);
+        }
+        .svc:hover::before {
+            background: linear-gradient(90deg, transparent, rgba(74, 58, 255, 0.55), transparent);
+        }
+
+        .svc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(74, 58, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .svc-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .svc-text {
+            font-size: 0.93rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+        }
+
+        /* =========================================
+           ABLAUF
+        ========================================= */
+        #ablauf { background: var(--bg-raised); }
+
+        .process {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            position: relative;
+        }
+        .process::after {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 14%;
+            right: 14%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), rgba(74,58,255,0.25), var(--border));
+            pointer-events: none;
+        }
+
+        .step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px 28px;
+            transition: border-color 0.22s var(--ease),
+                        transform 0.22s var(--ease);
+        }
+        .step:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .step-num {
+            display: block;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.022em;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .step-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.68;
+        }
+
+        /* =========================================
+           VORTEILE
+        ========================================= */
+        #vorteile { background: var(--bg); }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .benefits-lhs .lead { margin-top: 16px; }
+
+        .benefit-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bi {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+        }
+        .bi:hover {
+            border-color: rgba(74,58,255,0.24);
+            background: var(--bg-card-hover);
+        }
+
+        .bi-check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent-dim);
+            border: 1px solid rgba(74,58,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+            color: var(--accent);
+        }
+
+        .bi-body { font-size: 0.93rem; color: var(--text-muted); line-height: 1.62; }
+        .bi-body strong { display: block; color: var(--text); font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+        #cta {
+            background: var(--bg-raised);
+            padding: var(--py) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(74, 58, 255, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-body {
+            position: relative;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .cta-h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.13;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .cta-text {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.78;
+            margin-bottom: 36px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        #footer {
+            padding: 60px 0 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 44px;
+        }
+
+        .f-logo {
+            font-size: 1.18rem;
+            font-weight: 900;
+            letter-spacing: -0.045em;
+            margin-bottom: 12px;
+        }
+        .f-logo span { color: var(--accent); }
+
+        .f-tag {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .f-col-head {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 16px;
+        }
+
+        .f-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .f-links a {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            transition: color 0.18s;
+        }
+        .f-links a:hover { color: var(--text); }
+
+        .f-bottom {
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .f-copy {
+            font-size: 0.82rem;
+            color: var(--text-faint);
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 960px) {
+            .process {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process::after { display: none; }
+
+            .benefits {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root { --py: 68px; }
+
+            .nav-links, .nav-btn { display: none; }
+            .ham { display: flex; }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .f-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            :root { --py: 56px; }
+
+            .process {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-h1 { font-size: 2rem; }
+
+            .hero-ctas { flex-direction: column; width: 100%; }
+            .hero-ctas .btn { width: 100%; justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ====================================================
+     NAVIGATION
+===================================================== -->
+<nav id="nav" role="navigation" aria-label="Hauptnavigation">
+    <div class="nav-wrap">
+        <a href="#" class="nav-logo">Gatti<span>Media</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#ablauf">Ablauf</a></li>
+            <li><a href="#vorteile">Vorteile</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="#kontakt" class="btn btn-primary nav-btn">Kostenloses Erstgespräch</a>
+
+        <button class="ham" id="hamBtn" aria-label="Menü öffnen" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div id="nav-drawer" role="dialog" aria-label="Mobile Navigation">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#vorteile">Vorteile</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch anfragen</a>
+</div>
+
+
+<!-- ====================================================
+     HERO
+===================================================== -->
+<section id="hero">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-body">
+        <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Instagram &amp; TikTok Agentur für Gastronomie
+        </div>
+
+        <h1 class="hero-h1">
+            Mehr Gäste für dein Restaurant<br>
+            durch <span class="outline">Social Media.</span>
+        </h1>
+
+        <p class="hero-sub">
+            GattiMedia hilft Gastronomie-Betrieben dabei, mit professionellem Content,
+            klarer Strategie und gezielter Betreuung auf Instagram&nbsp;&amp;&nbsp;TikTok
+            sichtbar zu werden.
+        </p>
+
+        <div class="hero-ctas">
+            <a href="#kontakt" class="btn btn-primary btn-lg">Kostenloses Erstgespräch anfragen</a>
+            <a href="#leistungen" class="btn btn-outline btn-lg">Unsere Leistungen ansehen</a>
+        </div>
+    </div>
+
+    <div class="hero-line"></div>
+</section>
+
+
+<!-- ====================================================
+     LEISTUNGEN
+===================================================== -->
+<section id="leistungen" class="section">
+    <div class="container">
+        <div class="s-head">
+            <span class="label">Was wir tun</span>
+            <h2 class="h2">Unsere Leistungen</h2>
+            <p class="lead">Alles, was dein Restaurant für einen professionellen und wirksamen Auftritt auf Social Media braucht.</p>
+        </div>
+
+        <div class="services">
+
+            <div class="svc">
+                <div class="svc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+                    </svg>
+                </div>
+                <h3 class="svc-title">Content für dein Restaurant</h3>
+                <p class="svc-text">Wir erstellen professionelle Inhalte, die dein Restaurant authentisch präsentieren und Lust auf einen Besuch machen.</p>
+            </div>
+
+            <div class="svc">
+                <div class="svc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h3 class="svc-title">Social Media Strategie</h3>
+                <p class="svc-text">Wir entwickeln eine klare Strategie, damit dein Auftritt nicht zufällig wirkt, sondern gezielt neue Gäste anspricht.</p>
+            </div>
+
+            <div class="svc">
+                <div class="svc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3 class="svc-title">Instagram &amp; TikTok Betreuung</h3>
+                <p class="svc-text">Wir übernehmen Planung, Posting und Optimierung deiner Inhalte, damit du dich auf dein Tagesgeschäft konzentrieren kannst.</p>
+            </div>
+
+            <div class="svc">
+                <div class="svc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <h3 class="svc-title">Werbeanzeigen</h3>
+                <p class="svc-text">Mit gezielten Anzeigen erreichen wir Menschen in deiner Umgebung und bringen mehr Aufmerksamkeit auf dein Restaurant.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ====================================================
+     ABLAUF
+===================================================== -->
+<section id="ablauf" class="section">
+    <div class="container">
+        <div class="s-head">
+            <span class="label">Unser Prozess</span>
+            <h2 class="h2">So arbeiten wir</h2>
+            <p class="lead">Vom ersten Gespräch bis zur messbaren Reichweite – strukturiert, transparent und auf dein Restaurant zugeschnitten.</p>
+        </div>
+
+        <div class="process">
+
+            <div class="step">
+                <span class="step-num">01</span>
+                <h3 class="step-title">Analyse &amp; Zieldefinition</h3>
+                <p class="step-text">Wir schauen uns deinen aktuellen Auftritt an und definieren klare Ziele.</p>
+            </div>
+
+            <div class="step">
+                <span class="step-num">02</span>
+                <h3 class="step-title">Strategie &amp; Setup</h3>
+                <p class="step-text">Wir legen fest, welche Inhalte, Kanäle und Maßnahmen für dein Restaurant sinnvoll sind.</p>
+            </div>
+
+            <div class="step">
+                <span class="step-num">03</span>
+                <h3 class="step-title">Umsetzung &amp; Optimierung</h3>
+                <p class="step-text">Wir erstellen Content, veröffentlichen Beiträge und verbessern laufend die Ergebnisse.</p>
+            </div>
+
+            <div class="step">
+                <span class="step-num">04</span>
+                <h3 class="step-title">Skalierung &amp; Reporting</h3>
+                <p class="step-text">Wir werten die Performance aus und bauen funktionierende Maßnahmen weiter aus.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ====================================================
+     VORTEILE
+===================================================== -->
+<section id="vorteile" class="section">
+    <div class="container">
+        <div class="benefits">
+
+            <div class="benefits-lhs">
+                <span class="label">Dein Vorteil</span>
+                <h2 class="h2">Warum GattiMedia?</h2>
+                <p class="lead">
+                    Wir sind keine Generalisten. Wir arbeiten ausschließlich mit
+                    Gastronomie-Betrieben – und genau das macht den Unterschied.
+                </p>
+            </div>
+
+            <ul class="benefit-list">
+
+                <li class="bi">
+                    <span class="bi-check">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="bi-body">
+                        <strong>Spezialisierung auf Gastronomie</strong>
+                        Wir kennen die Bedürfnisse von Restaurants und sprechen die Sprache deiner Gäste.
+                    </div>
+                </li>
+
+                <li class="bi">
+                    <span class="bi-check">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="bi-body">
+                        <strong>Professioneller Auftritt statt zufälliger Posts</strong>
+                        Eine klare Linie, die Vertrauen schafft und dein Restaurant von anderen abhebt.
+                    </div>
+                </li>
+
+                <li class="bi">
+                    <span class="bi-check">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="bi-body">
+                        <strong>Mehr Sichtbarkeit in deiner Umgebung</strong>
+                        Wir erreichen gezielt Menschen, die in deiner Nähe essen gehen möchten.
+                    </div>
+                </li>
+
+                <li class="bi">
+                    <span class="bi-check">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="bi-body">
+                        <strong>Klare Strategie statt blindem Content</strong>
+                        Jeder Post hat einen Zweck – mehr Anfragen, Reservierungen und volle Tische.
+                    </div>
+                </li>
+
+                <li class="bi">
+                    <span class="bi-check">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="bi-body">
+                        <strong>Fokus auf Anfragen, Reservierungen und volle Tische</strong>
+                        Wir messen, was funktioniert – und bauen planbar darauf auf.
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<!-- ====================================================
+     CTA
+===================================================== -->
+<section id="cta">
+    <div class="cta-bg-glow"></div>
+    <div class="cta-body">
+        <h2 class="cta-h2">Bereit für mehr Sichtbarkeit?</h2>
+        <p class="cta-text">
+            Lass uns gemeinsam herausfinden, wie dein Restaurant über Social Media
+            planbar mehr Aufmerksamkeit und neue Gäste gewinnen kann.
+        </p>
+        <a href="#kontakt" class="btn btn-primary btn-lg">Kostenloses Erstgespräch anfragen</a>
+    </div>
+</section>
+
+
+<!-- ====================================================
+     FOOTER
+===================================================== -->
+<footer id="footer">
+    <div id="kontakt"></div>
+    <div class="container">
+        <div class="footer-grid">
+
+            <div>
+                <div class="f-logo">Gatti<span>Media</span></div>
+                <p class="f-tag">Social Media Betreuung für Gastronomie.<br>Mehr Sichtbarkeit. Mehr Gäste. Mehr Umsatz.</p>
+            </div>
+
+            <div>
+                <p class="f-col-head">Navigation</p>
+                <ul class="f-links">
+                    <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#ablauf">Ablauf</a></li>
+                    <li><a href="#vorteile">Vorteile</a></li>
+                    <li><a href="#cta">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="f-col-head">Rechtliches</p>
+                <ul class="f-links">
+                    <li><a href="#impressum">Impressum</a></li>
+                    <li><a href="#datenschutz">Datenschutz</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="f-bottom">
+            <p class="f-copy">© 2026 GattiMedia. Alle Rechte vorbehalten.</p>
+            <p class="f-copy">Social Media Betreuung für Gastronomie</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ====================================================
+     JAVASCRIPT
+===================================================== -->
+<script>
+    // Mobile menu toggle
+    const hamBtn = document.getElementById('hamBtn');
+    const drawer = document.getElementById('nav-drawer');
+
+    hamBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('is-open');
+        hamBtn.classList.toggle('is-open');
+        hamBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close on drawer link click
+    drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            drawer.classList.remove('is-open');
+            hamBtn.classList.remove('is-open');
+            hamBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', e => {
+        if (!drawer.contains(e.target) && !hamBtn.contains(e.target)) {
+            drawer.classList.remove('is-open');
+            hamBtn.classList.remove('is-open');
+            hamBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+</script>
+
+</body>
+</html>
