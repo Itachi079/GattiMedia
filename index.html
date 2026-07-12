@@ -1,51 +1,61 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4T0MHMX3ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4T0MHMX3ZK');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GattiMedia – Social Media für Gastronomie</title>
-    <meta name="description" content="GattiMedia hilft Restaurants, Cafés und Gastronomie-Betrieben dabei, mit professionellem Content auf Instagram & TikTok mehr Gäste zu gewinnen.">
+    <title>GattiMedia – Social Media Agentur für Unternehmen</title>
+    <meta name="description" content="GattiMedia unterstützt Unternehmen mit professionellem Content, klarer Social-Media-Strategie und Betreuung auf Instagram und TikTok. Kostenloses Erstgespräch anfragen.">
+    <link rel="icon" type="image/svg+xml" href="bilder/GattiMediaFAV.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
 
-        /* =========================================
+        /* =============================================
            DESIGN TOKENS
-        ========================================= */
+        ============================================= */
         :root {
-            --bg:              #0a0a0f;
-            --bg-raised:       #0d0d16;
-            --bg-card:         rgba(255, 255, 255, 0.04);
-            --bg-card-hover:   rgba(255, 255, 255, 0.065);
-            --border:          rgba(255, 255, 255, 0.08);
-            --border-hover:    rgba(74, 58, 255, 0.45);
-            --accent:          #4A3AFF;
-            --accent-dim:      rgba(74, 58, 255, 0.12);
-            --accent-glow:     rgba(74, 58, 255, 0.28);
-            --text:            #eeeef2;
-            --text-muted:      #7e7e94;
-            --text-faint:      #46465a;
-            --radius:          14px;
-            --radius-lg:       22px;
-            --nav-h:           72px;
-            --max-w:           1100px;
-            --py:              96px;
-            --ease:            cubic-bezier(0.4, 0, 0.2, 1);
+            --bg:            #08080d;
+            --bg-2:          #0d0d16;
+            --bg-card:       rgba(255,255,255,0.036);
+            --bg-card-h:     rgba(255,255,255,0.062);
+            --border:        rgba(255,255,255,0.07);
+            --border-h:      rgba(74,58,255,0.45);
+            --accent:        #4A3AFF;
+            --accent-dim:    rgba(74,58,255,0.12);
+            --accent-glow:   rgba(74,58,255,0.28);
+            --text:          #eeeef2;
+            --text-2:        #8888a0;
+            --text-3:        #44445a;
+            --r:             14px;
+            --r-lg:          20px;
+            --nav-h:         72px;
+            --w:             1200px;
+            --gap:           120px;
+            --gap-m:         72px;
+            --gap-s:         56px;
+            --ease:          cubic-bezier(0.4,0,0.2,1);
+            --spring:        cubic-bezier(0.34,1.56,0.64,1);
         }
 
-        /* =========================================
-           RESET & BASE
-        ========================================= */
+        /* =============================================
+           RESET
+        ============================================= */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; font-size: 16px; }
-
+        html { scroll-behavior: smooth; font-size: 17px; }
         body {
             font-family: 'Inter', sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
@@ -56,198 +66,255 @@
             position: fixed;
             inset: 0;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-            opacity: 0.022;
+            opacity: 0.025;
             pointer-events: none;
             z-index: 9999;
         }
 
-        ::selection { background: rgba(74, 58, 255, 0.3); color: #fff; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        ::selection { background: rgba(74,58,255,0.3); color: #fff; }
         a { color: inherit; text-decoration: none; }
         img { max-width: 100%; display: block; }
 
-        /* =========================================
+        /* Scroll reveal */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
+        }
+        [data-reveal].visible { opacity: 1; transform: none; }
+        [data-reveal="d1"] { transition-delay: 0.08s; }
+        [data-reveal="d2"] { transition-delay: 0.16s; }
+        [data-reveal="d3"] { transition-delay: 0.24s; }
+
+        /* =============================================
            UTILITIES
-        ========================================= */
-        .container {
-            max-width: var(--max-w);
+        ============================================= */
+        .wrap {
+            max-width: var(--w);
             margin: 0 auto;
-            padding: 0 28px;
+            padding: 0 32px;
         }
 
-        .label {
+        .eyebrow {
             display: inline-block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            letter-spacing: 0.13em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--accent);
             margin-bottom: 14px;
         }
 
-        .h2 {
-            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(1.9rem, 3.2vw, 2.75rem);
             font-weight: 800;
-            line-height: 1.13;
-            letter-spacing: -0.035em;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
             color: var(--text);
         }
 
         .lead {
             font-size: 1.05rem;
-            color: var(--text-muted);
-            line-height: 1.75;
-            max-width: 520px;
+            color: var(--text-2);
+            line-height: 1.78;
+            max-width: 600px;
         }
 
-        /* =========================================
+        .section { padding: var(--gap) 0; }
+        .section-alt { background: var(--bg-2); }
+
+        /* =============================================
            BUTTONS
-        ========================================= */
+        ============================================= */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 13px 26px;
+            padding: 14px 28px;
             border-radius: 10px;
             font-family: inherit;
-            font-size: 0.93rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.22s var(--ease);
             border: none;
             white-space: nowrap;
             line-height: 1;
+            min-height: 48px;
         }
 
         .btn-primary {
             background: var(--accent);
             color: #fff;
+            position: relative;
+            overflow: hidden;
         }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.14) 50%,transparent 60%);
+            transform: translateX(-100%);
+            transition: transform 0.5s var(--ease);
+        }
+        .btn-primary:hover::after { transform: translateX(100%); }
         .btn-primary:hover {
             background: #3d30e0;
             transform: translateY(-2px);
-            box-shadow: 0 10px 32px rgba(74, 58, 255, 0.38);
+            box-shadow: 0 12px 36px rgba(74,58,255,0.4);
+        }
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
         .btn-outline {
             background: transparent;
             color: var(--text);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(255,255,255,0.14);
         }
         .btn-outline:hover {
-            border-color: rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255,255,255,0.26);
+            background: rgba(255,255,255,0.05);
             transform: translateY(-2px);
         }
-
-        .btn-lg {
-            padding: 16px 34px;
-            font-size: 0.97rem;
-            border-radius: 12px;
+        .btn-outline:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
-        /* =========================================
+        /* =============================================
            NAVIGATION
-        ========================================= */
+        ============================================= */
         #nav {
             position: fixed;
             inset: 0 0 auto;
             height: var(--nav-h);
             display: flex;
             align-items: center;
-            background: rgba(10, 10, 15, 0.78);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            background: rgba(8,8,13,0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border-bottom: 1px solid var(--border);
-            z-index: 100;
+            z-index: 200;
         }
 
-        .nav-wrap {
+        .nav-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            max-width: var(--max-w);
+            max-width: var(--w);
             margin: 0 auto;
-            padding: 0 28px;
+            padding: 0 32px;
         }
 
-        .nav-logo {
-            font-size: 1.22rem;
-            font-weight: 900;
-            letter-spacing: -0.045em;
-            color: var(--text);
-        }
-        .nav-logo span { color: var(--accent); }
+        .nav-logo img { height: 30px; display: block; }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 34px;
+            gap: 36px;
             list-style: none;
         }
+
         .nav-links a {
             font-size: 0.88rem;
             font-weight: 500;
-            color: var(--text-muted);
-            transition: color 0.2s;
+            color: var(--text-2);
+            transition: color 0.18s;
         }
         .nav-links a:hover { color: var(--text); }
+        .nav-links a:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
 
-        .nav-btn { padding: 9px 18px; font-size: 0.88rem; }
+        .nav-cta { margin-left: 20px; }
 
         /* Hamburger */
         .ham {
             display: none;
             flex-direction: column;
+            justify-content: center;
+            align-items: center;
             gap: 5px;
-            cursor: pointer;
+            width: 44px;
+            height: 44px;
             background: none;
-            border: none;
-            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            padding: 0;
         }
+        .ham:hover { border-color: rgba(255,255,255,0.22); }
+        .ham:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         .ham span {
             display: block;
-            width: 22px;
-            height: 2px;
+            width: 18px;
+            height: 1.5px;
             background: var(--text);
             border-radius: 2px;
-            transition: all 0.22s var(--ease);
+            transition: transform 0.25s var(--ease), opacity 0.25s;
         }
-        .ham.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .ham.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .ham.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        .ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .ham.open span:nth-child(2) { opacity: 0; }
+        .ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
         /* Mobile drawer */
-        #nav-drawer {
+        #drawer {
             display: none;
             position: fixed;
-            top: var(--nav-h);
-            inset: auto 0 0;
-            background: rgba(10, 10, 15, 0.97);
-            backdrop-filter: blur(22px);
-            border-bottom: 1px solid var(--border);
-            padding: 20px 28px 28px;
+            inset: var(--nav-h) 0 0;
+            background: rgba(8,8,13,0.97);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 190;
+            padding: 32px;
             flex-direction: column;
-            gap: 4px;
-            z-index: 99;
+            gap: 8px;
+            border-top: 1px solid var(--border);
         }
-        #nav-drawer.is-open { display: flex; }
-        #nav-drawer a {
-            padding: 15px 0;
+        #drawer.open { display: flex; }
+        #drawer a {
             font-size: 1.05rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--text-2);
+            padding: 14px 0;
             border-bottom: 1px solid var(--border);
-            transition: color 0.2s;
+            transition: color 0.18s;
         }
-        #nav-drawer a:last-of-type { border: none; }
-        #nav-drawer a:hover { color: var(--text); }
-        #nav-drawer .btn { margin-top: 14px; width: 100%; justify-content: center; }
+        #drawer a:hover { color: var(--text); }
+        #drawer .btn { margin-top: 20px; width: 100%; justify-content: center; }
 
-        /* =========================================
+        /* Drawer close button */
+        #drawerClose {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-2);
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        #drawerClose:hover { border-color: rgba(255,255,255,0.22); color: var(--text); }
+        #drawerClose:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        /* =============================================
            HERO
-        ========================================= */
+        ============================================= */
         #hero {
             position: relative;
             min-height: 100vh;
@@ -255,373 +322,1157 @@
             align-items: center;
             padding-top: var(--nav-h);
             overflow: hidden;
+            /* Base: deep black + two static atmospheric glows */
+            background:
+                radial-gradient(ellipse 52% 68% at 75% 35%, rgba(74,58,255,0.20) 0%, transparent 100%),
+                radial-gradient(ellipse 30% 42% at 14% 82%, rgba(100,68,255,0.08) 0%, transparent 100%),
+                #08080c;
         }
 
-        .hero-glow-1 {
+        /* Very faint grid — masked to right-centre, fades toward edges */
+        .hbg-grid {
             position: absolute;
-            top: -80px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 900px;
-            height: 700px;
-            background: radial-gradient(ellipse at center top, rgba(74, 58, 255, 0.13) 0%, transparent 65%);
+            inset: 0;
             pointer-events: none;
-        }
-        .hero-glow-2 {
-            position: absolute;
-            bottom: -100px;
-            right: -150px;
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(ellipse, rgba(74, 58, 255, 0.055) 0%, transparent 68%);
-            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.034) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.034) 1px, transparent 1px);
+            background-size: 68px 68px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 75% at 70% 38%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.12) 52%, transparent 72%);
+            mask-image:         radial-gradient(ellipse 70% 75% at 70% 38%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.12) 52%, transparent 72%);
         }
 
-        .hero-body {
+        /* Slow animated glow — right side, behind visual element */
+        .hbg-glow-r {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            top: -12%;
+            right: -6%;
+            width: 56%;
+            height: 80%;
+            background: radial-gradient(ellipse at 54% 38%, rgba(74,58,255,0.15) 0%, transparent 58%);
+            animation: glow-drift 22s ease-in-out infinite;
+        }
+
+        @keyframes glow-drift {
+            0%, 100% { transform: translate(0, 0);      opacity: 0.85; }
+            35%       { transform: translate(14px, -14px); opacity: 1;    }
+            68%       { transform: translate(-8px, 12px);  opacity: 0.78; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hbg-glow-r { animation: none; }
+        }
+
+        /* Mobile: smaller, weaker glows */
+        @media (max-width: 768px) {
+            #hero {
+                background:
+                    radial-gradient(ellipse 80% 45% at 70% 20%, rgba(74,58,255,0.14) 0%, transparent 100%),
+                    radial-gradient(ellipse 50% 30% at 20% 88%, rgba(100,68,255,0.06) 0%, transparent 100%),
+                    #08080c;
+            }
+            .hbg-grid {
+                background-size: 52px 52px;
+                -webkit-mask-image: radial-gradient(ellipse 90% 55% at 50% 25%, rgba(0,0,0,0.5) 0%, transparent 70%);
+                mask-image:         radial-gradient(ellipse 90% 55% at 50% 25%, rgba(0,0,0,0.5) 0%, transparent 70%);
+                opacity: 0.6;
+            }
+            .hbg-glow-r { width: 85%; right: -10%; opacity: 0.7; }
+        }
+
+        .hero-inner {
             position: relative;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 100px 28px 110px;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start;
+            padding: 56px 0 48px;
+            width: 100%;
         }
 
+        /* Hero text */
         .hero-pill {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             padding: 7px 18px;
             border-radius: 100px;
-            background: var(--accent-dim);
-            border: 1px solid rgba(74, 58, 255, 0.22);
-            font-size: 0.75rem;
+            background: rgba(74,58,255,0.1);
+            border: 1px solid rgba(74,58,255,0.28);
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: rgba(168, 158, 255, 0.92);
-            margin-bottom: 36px;
+            color: rgba(168,158,255,0.95);
+            margin-bottom: 32px;
+            backdrop-filter: blur(8px);
         }
-        .hero-pill-dot {
-            width: 6px;
-            height: 6px;
+        .hero-dot {
+            width: 6px; height: 6px;
             border-radius: 50%;
             background: var(--accent);
             box-shadow: 0 0 10px var(--accent);
-            animation: blink 2.2s infinite;
+            animation: blink 2.4s infinite;
             flex-shrink: 0;
         }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
 
-        .hero-h1 {
-            font-size: clamp(2.3rem, 5.5vw, 4rem);
+        h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(2.2rem, 4.4vw, 3.5rem);
             font-weight: 900;
-            line-height: 1.08;
-            letter-spacing: -0.045em;
+            line-height: 1.06;
+            letter-spacing: -0.035em;
             color: #fff;
-            margin-bottom: 26px;
+            margin-bottom: 20px;
         }
-        .hero-h1 .outline {
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.32);
+        h1 .accent-word {
+            color: var(--accent);
+            -webkit-text-stroke: 0;
         }
 
         .hero-sub {
-            font-size: clamp(1rem, 1.9vw, 1.15rem);
-            color: var(--text-muted);
+            font-size: 1rem;
+            color: var(--text-2);
             line-height: 1.78;
-            max-width: 570px;
-            margin: 0 auto 44px;
+            max-width: 500px;
+            margin-bottom: 32px;
         }
 
         .hero-ctas {
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
         }
 
-        .hero-line {
+        /* Stats — desktop: right column below phone */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+        /* Mobile copy hidden on desktop */
+        .hero-stats-mobile { display: none; }
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 16px 14px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .stat-num .plus { color: var(--accent); }
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--text-2);
+            font-weight: 500;
+        }
+
+        /* Hero visual — column: phone on top, stats below */
+        .hero-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 24px;
+        }
+
+        /* Social proof mock composition */
+        .mock-wrap {
+            position: relative;
+            width: 290px;
+            height: 346px;
+            flex-shrink: 0;
+        }
+
+        /* ── Realistic Phone Frame ─────────────────── */
+        .mock-phone {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 190px;
+            height: 338px;
+            background: linear-gradient(160deg, #232328 0%, #18181c 50%, #202024 100%);
+            border-radius: 36px;
+            padding: 7px;
+            overflow: visible;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.13),
+                0 0 0 2px #0a0a0d,
+                inset 0 1px 0 rgba(255,255,255,0.09),
+                0 24px 64px rgba(0,0,0,0.72),
+                0 0 70px rgba(74,58,255,0.13);
+        }
+
+        /* Side hardware buttons */
+        .phone-btn {
+            position: absolute;
+            background: linear-gradient(to right, #2a2a30, #1e1e22);
+            border-radius: 2px 0 0 2px;
+            box-shadow: -1px 0 0 rgba(255,255,255,0.07), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+        .phone-silent {
+            left: -3.5px; top: 48px;
+            width: 3.5px; height: 20px;
+            border-radius: 2px 0 0 2px;
+        }
+        .phone-vol-up {
+            left: -3.5px; top: 78px;
+            width: 3.5px; height: 30px;
+            border-radius: 2px 0 0 2px;
+        }
+        .phone-vol-down {
+            left: -3.5px; top: 116px;
+            width: 3.5px; height: 30px;
+            border-radius: 2px 0 0 2px;
+        }
+        .phone-power {
+            right: -3.5px; top: 88px;
+            width: 3.5px; height: 46px;
+            border-radius: 0 2px 2px 0;
+            background: linear-gradient(to left, #2a2a30, #1e1e22);
+            box-shadow: 1px 0 0 rgba(255,255,255,0.07), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        /* Screen area */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-screen-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* Dynamic Island */
+        .phone-island {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 13px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        /* Floating stat bubble (single) */
+        .bubble {
+            position: absolute;
+            background: rgba(8,8,18,0.94);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+        .bubble-views {
+            bottom: 18px;
+            right: -18px;
+            animation: bob1 4.5s ease-in-out infinite;
+        }
+        @keyframes bob1 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+
+        .bubble-label {
+            font-size: 0.56rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-2);
+            margin-bottom: 2px;
+        }
+        .bubble-val {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+        .bubble-val .up {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #34d399;
+            margin-left: 4px;
+        }
+
+        .hero-divider {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent 0%, var(--border) 30%, rgba(74,58,255,0.2) 50%, var(--border) 70%, transparent 100%);
         }
 
-        /* =========================================
-           SECTION SHARED
-        ========================================= */
-        .section { padding: var(--py) 0; }
-
-        .s-head {
-            margin-bottom: 52px;
-        }
-        .s-head .h2 { margin-top: 4px; margin-bottom: 16px; }
-
-        /* =========================================
+        /* =============================================
            LEISTUNGEN
-        ========================================= */
-        #leistungen { background: var(--bg); }
+        ============================================= */
+        .s-head { margin-bottom: 56px; }
+        .s-head h2 { margin-top: 6px; margin-bottom: 18px; }
 
-        .services {
+        .services-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            gap: 16px;
+            counter-reset: svc;
         }
 
         .svc {
+            counter-increment: svc;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 36px 32px;
+            border-radius: var(--r-lg);
+            padding: 40px 36px;
             position: relative;
             overflow: hidden;
-            transition: border-color 0.22s var(--ease),
-                        background 0.22s var(--ease),
-                        transform 0.22s var(--ease),
-                        box-shadow 0.22s var(--ease);
+            transition: border-color 0.28s var(--ease), background 0.28s, transform 0.28s, box-shadow 0.28s;
         }
         .svc::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(74, 58, 255, 0), transparent);
+            background: linear-gradient(90deg, transparent, rgba(74,58,255,0), transparent);
             transition: background 0.3s;
         }
+        .svc::after {
+            content: counter(svc, decimal-leading-zero);
+            position: absolute;
+            bottom: -10px; right: 18px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.025);
+            line-height: 1;
+            pointer-events: none;
+            transition: color 0.3s;
+            user-select: none;
+        }
         .svc:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 22px 48px rgba(0,0,0,0.25), 0 0 0 1px rgba(74,58,255,0.07);
+            border-color: var(--border-h);
+            background: var(--bg-card-h);
+            transform: translateY(-5px);
+            box-shadow: 0 24px 56px rgba(0,0,0,0.26), 0 0 40px rgba(74,58,255,0.06);
         }
-        .svc:hover::before {
-            background: linear-gradient(90deg, transparent, rgba(74, 58, 255, 0.55), transparent);
-        }
+        .svc:hover::before { background: linear-gradient(90deg, transparent, rgba(74,58,255,0.55), transparent); }
+        .svc:hover::after  { color: rgba(74,58,255,0.07); }
+
+        .svc--content  { background-image: linear-gradient(160deg,rgba(8,8,13,0.78) 0%,rgba(8,8,13,0.88) 100%), url("bilder/content_produktion.png"); background-size: cover; background-position: center; }
+        .svc--strategy { background-image: linear-gradient(160deg,rgba(8,8,13,0.78) 0%,rgba(8,8,13,0.88) 100%), url("bilder/social_media_strategie.png"); background-size: cover; background-position: center; }
+        .svc--social   { background-image: linear-gradient(160deg,rgba(8,8,13,0.78) 0%,rgba(8,8,13,0.88) 100%), url("bilder/social.png"); background-size: cover; background-position: center; }
+        .svc--ads      { background-image: linear-gradient(160deg,rgba(8,8,13,0.78) 0%,rgba(8,8,13,0.88) 100%), url("bilder/performance_marketing.png"); background-size: cover; background-position: center; }
 
         .svc-icon {
-            width: 48px;
-            height: 48px;
+            width: 50px; height: 50px;
             border-radius: 12px;
             background: var(--accent-dim);
-            border: 1px solid rgba(74, 58, 255, 0.18);
+            border: 1px solid rgba(74,58,255,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 24px;
             color: var(--accent);
+            transition: background 0.28s, box-shadow 0.28s;
+        }
+        .svc:hover .svc-icon {
+            background: rgba(74,58,255,0.2);
+            box-shadow: 0 0 18px rgba(74,58,255,0.18);
         }
 
         .svc-title {
+            font-family: 'Manrope', sans-serif;
             font-size: 1.08rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
             color: var(--text);
         }
 
         .svc-text {
-            font-size: 0.93rem;
-            color: var(--text-muted);
-            line-height: 1.72;
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.75;
+            margin-bottom: 18px;
         }
 
-        /* =========================================
-           ABLAUF
-        ========================================= */
-        #ablauf { background: var(--bg-raised); }
+        .svc-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .svc-points li {
+            font-size: 0.82rem;
+            color: var(--text-2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .svc-points li::before {
+            content: '';
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
 
-        .process {
+        /* =============================================
+           STATS / KENNZAHLEN
+        ============================================= */
+        #kennzahlen {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .kennzahlen-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3,1fr);
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+        }
+
+        .kz-card {
+            background: var(--bg-2);
+            padding: 36px 40px;
+            text-align: center;
+        }
+
+        .kz-num {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .kz-num .kz-plus { color: var(--accent); }
+
+        .kz-label {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            font-weight: 500;
+        }
+
+        /* =============================================
+           PROJEKTE
+        ============================================= */
+        #projekte .s-head { text-align: center; }
+
+        .projekte-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .projekt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            transition: border-color 0.28s var(--ease), transform 0.28s, box-shadow 0.28s;
+        }
+        .projekt-card:hover {
+            border-color: var(--border-h);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px rgba(0,0,0,0.24), 0 0 0 1px rgba(74,58,255,0.06);
+        }
+
+        .projekt-thumb {
+            height: 200px;
+            background: linear-gradient(135deg, #111120 0%, #1a1535 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .projekt-thumb img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+        }
+        .projekt-thumb-initials {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid rgba(74,58,255,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            background: linear-gradient(135deg, #4A3AFF 0%, #7C3AED 100%);
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.03em;
+            box-shadow: 0 0 32px rgba(74,58,255,0.35);
+        }
+        /* Glow behind logo in thumb */
+        .projekt-thumb::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 60%, rgba(74,58,255,0.12) 0%, transparent 65%);
+        }
+
+        .projekt-body {
+            padding: 28px 28px 24px;
+        }
+
+        .projekt-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .projekt-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-dim);
+            border: 1px solid rgba(74,58,255,0.2);
+            border-radius: 100px;
+            padding: 4px 10px;
+        }
+
+        .projekt-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .projekt-desc {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.72;
+            margin-bottom: 20px;
+        }
+
+        /* =============================================
+           CTA SECTION
+        ============================================= */
+        #cta {
+            padding: var(--gap) 0;
+            background: var(--bg-2);
+            position: relative;
+            overflow: hidden;
+        }
+        #cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(74,58,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(74,58,255,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 75%);
+            pointer-events: none;
+        }
+        .cta-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px; height: 500px;
+            background: radial-gradient(ellipse, rgba(74,58,255,0.12) 0%, transparent 68%);
+            pointer-events: none;
+        }
+        .cta-body {
+            position: relative;
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        .cta-body h2 {
+            font-size: clamp(1.9rem, 3.5vw, 3rem);
+            margin-bottom: 18px;
+        }
+        .cta-body .lead {
+            max-width: none;
+            margin-bottom: 36px;
+        }
+
+        /* =============================================
+           REZENSIONEN
+        ============================================= */
+        #rezensionen .s-head { text-align: center; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        /* Initials avatar for clients without logo */
+        .review-avatar-initials {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #4A3AFF 0%, #7C3AED 100%);
+            letter-spacing: -0.02em;
+            user-select: none;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.28s var(--ease), transform 0.28s, box-shadow 0.28s;
+        }
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(74,58,255,0), transparent);
+            transition: background 0.3s;
+        }
+        .review-card:hover {
+            border-color: var(--border-h);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px rgba(0,0,0,0.22), 0 0 0 1px rgba(74,58,255,0.06);
+        }
+        .review-card:hover::before { background: linear-gradient(90deg, transparent, rgba(74,58,255,0.5), transparent); }
+
+        .review-quote-mark {
+            font-size: 1.8rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 14px;
+            opacity: 0.55;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.8;
+            margin-bottom: 26px;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .review-avatar {
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            flex-shrink: 0;
+        }
+        .review-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .review-industry {
+            font-size: 0.77rem;
+            color: var(--text-2);
+        }
+        .review-stars {
+            color: #f59e0b;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        /* =============================================
+           ABLAUF / PROCESS
+        ============================================= */
+        .process-track {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
             gap: 16px;
             position: relative;
         }
-        .process::after {
+        .process-track::after {
             content: '';
             position: absolute;
-            top: 50px;
-            left: 14%;
-            right: 14%;
+            top: 44px;
+            left: 12%;
+            right: 12%;
             height: 1px;
-            background: linear-gradient(90deg, var(--border), rgba(74,58,255,0.25), var(--border));
+            background: linear-gradient(90deg, var(--border), rgba(74,58,255,0.3), var(--border));
             pointer-events: none;
         }
 
         .step {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 28px 24px 28px;
-            transition: border-color 0.22s var(--ease),
-                        transform 0.22s var(--ease);
+            border-radius: var(--r-lg);
+            padding: 30px 24px;
+            position: relative;
+            transition: border-color 0.28s var(--ease), transform 0.28s, box-shadow 0.28s;
         }
         .step:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
+            border-color: var(--border-h);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(74,58,255,0.06);
         }
 
         .step-num {
             display: block;
+            font-family: 'Manrope', sans-serif;
             font-size: 2.4rem;
             font-weight: 900;
-            letter-spacing: -0.05em;
-            color: var(--accent);
+            letter-spacing: -0.04em;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--accent);
             line-height: 1;
             margin-bottom: 20px;
+            opacity: 0.65;
+            transition: opacity 0.28s, color 0.28s, -webkit-text-stroke-color 0.28s;
+        }
+        .step:hover .step-num {
+            opacity: 1;
+            color: var(--accent);
+            -webkit-text-stroke-color: transparent;
         }
 
         .step-title {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: -0.022em;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.97rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
             margin-bottom: 10px;
             color: var(--text);
         }
 
         .step-text {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.68;
+            font-size: 0.86rem;
+            color: var(--text-2);
+            line-height: 1.72;
         }
 
-        /* =========================================
-           VORTEILE
-        ========================================= */
-        #vorteile { background: var(--bg); }
-
-        .benefits {
+        /* =============================================
+           VORTEILE / BENTO
+        ============================================= */
+        .bento {
             display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 64px;
-            align-items: center;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
 
-        .benefits-lhs .lead { margin-top: 16px; }
-
-        .benefit-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .bi {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 18px 22px;
-            border-radius: var(--radius);
+        .bento-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+            border-radius: var(--r-lg);
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.28s var(--ease), background 0.28s, transform 0.28s;
         }
-        .bi:hover {
-            border-color: rgba(74,58,255,0.24);
-            background: var(--bg-card-hover);
+        .bento-card:hover {
+            border-color: var(--border-h);
+            background: var(--bg-card-h);
+            transform: translateY(-3px);
         }
 
-        .bi-check {
-            flex-shrink: 0;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
+        .bento-icon {
+            width: 46px; height: 46px;
+            border-radius: 12px;
             background: var(--accent-dim);
-            border: 1px solid rgba(74,58,255,0.25);
+            border: 1px solid rgba(74,58,255,0.22);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 1px;
+            margin-bottom: 20px;
             color: var(--accent);
         }
 
-        .bi-body { font-size: 0.93rem; color: var(--text-muted); line-height: 1.62; }
-        .bi-body strong { display: block; color: var(--text); font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
-
-        /* =========================================
-           CTA SECTION
-        ========================================= */
-        #cta {
-            background: var(--bg-raised);
-            padding: var(--py) 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-bg-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 700px;
-            height: 500px;
-            background: radial-gradient(ellipse, rgba(74, 58, 255, 0.09) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .cta-body {
-            position: relative;
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        .cta-h2 {
-            font-size: clamp(1.8rem, 3.5vw, 2.75rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.13;
-            margin-bottom: 20px;
-            color: var(--text);
-        }
-
-        .cta-text {
+        .bento-title {
+            font-family: 'Manrope', sans-serif;
             font-size: 1.05rem;
-            color: var(--text-muted);
-            line-height: 1.78;
-            margin-bottom: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .bento-text {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.75;
         }
 
-        /* =========================================
+        /* Vertical accent line on left */
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            border-radius: 0 2px 2px 0;
+            transition: transform 0.3s var(--ease);
+        }
+        .bento-card:hover::before { transform: scaleY(1); }
+
+        /* =============================================
+           ÜBER UNS
+        ============================================= */
+        #ueber {
+            padding: var(--gap) 0;
+            background: var(--bg-2);
+        }
+
+        .ueber-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .ueber-text h2 { margin-bottom: 20px; }
+        .ueber-text .lead { margin-bottom: 32px; }
+
+        .ueber-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .uh {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: var(--text-2);
+        }
+        .uh-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Visual placeholder on right */
+        .ueber-visual {
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 1;
+            position: relative;
+        }
+        .ueber-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* =============================================
+           KONTAKT
+        ============================================= */
+        #kontakt-section {
+            padding: var(--gap) 0;
+        }
+
+        .kontakt-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .kontakt-head { margin-bottom: 36px; }
+        .kontakt-head h2 { margin-bottom: 12px; }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .fg {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fg label {
+            font-size: 0.77rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--text-2);
+            text-transform: uppercase;
+        }
+        .fg label span { color: var(--accent); }
+
+        .fg input,
+        .fg select,
+        .fg textarea {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            padding: 13px 16px;
+            transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+            outline: none;
+            width: 100%;
+            resize: none;
+            min-height: 48px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .fg select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237e7e94' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+        .fg select option { background: #111118; }
+        .fg input::placeholder,
+        .fg textarea::placeholder { color: var(--text-3); }
+        .fg input:focus,
+        .fg select:focus,
+        .fg textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+        .fg input:focus-visible,
+        .fg select:focus-visible,
+        .fg textarea:focus-visible {
+            outline: none;
+        }
+        .fg textarea { min-height: 120px; }
+
+        /* Error state */
+        .fg input.error,
+        .fg select.error,
+        .fg textarea.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.12);
+        }
+        .fg .field-error {
+            font-size: 0.76rem;
+            color: #ef4444;
+            margin-top: 2px;
+        }
+
+        /* Privacy checkbox */
+        .privacy-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .privacy-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .privacy-label {
+            font-size: 0.82rem;
+            color: var(--text-2);
+            line-height: 1.6;
+        }
+        .privacy-label a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+        }
+        .form-success-icon {
+            width: 52px; height: 52px;
+            background: rgba(52,211,153,0.12);
+            border: 1px solid rgba(52,211,153,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: #34d399;
+            font-size: 1.4rem;
+        }
+        .form-success h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        /* Trust panel */
+        .trust-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 36px 32px;
+            position: sticky;
+            top: calc(var(--nav-h) + 24px);
+        }
+
+        .trust-panel-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-2);
+            margin-bottom: 24px;
+        }
+
+        .trust-items {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .trust-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(74,58,255,0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .trust-body strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .trust-body span {
+            font-size: 0.8rem;
+            color: var(--text-2);
+        }
+
+        .trust-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .trust-contact {
+            font-size: 0.85rem;
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+        .trust-contact a {
+            color: var(--accent);
+        }
+
+        /* =============================================
            FOOTER
-        ========================================= */
+        ============================================= */
         #footer {
-            padding: 60px 0 32px;
+            padding: 64px 0 32px;
             border-top: 1px solid var(--border);
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
             gap: 48px;
-            margin-bottom: 44px;
+            margin-bottom: 48px;
         }
 
-        .f-logo {
-            font-size: 1.18rem;
-            font-weight: 900;
-            letter-spacing: -0.045em;
-            margin-bottom: 12px;
-        }
-        .f-logo span { color: var(--accent); }
+        .f-logo img { height: 28px; margin-bottom: 14px; }
 
-        .f-tag {
+        .f-claim {
             font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.65;
+            color: var(--text-2);
+            line-height: 1.68;
+            margin-bottom: 10px;
+        }
+
+        .f-tagline {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-3);
+            letter-spacing: 0.04em;
         }
 
         .f-col-head {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.11em;
             text-transform: uppercase;
-            color: var(--text-faint);
+            color: var(--text-3);
             margin-bottom: 16px;
         }
 
@@ -632,8 +1483,8 @@
             gap: 10px;
         }
         .f-links a {
-            font-size: 0.88rem;
-            color: var(--text-muted);
+            font-size: 0.86rem;
+            color: var(--text-2);
             transition: color 0.18s;
         }
         .f-links a:hover { color: var(--text); }
@@ -647,181 +1498,272 @@
         }
 
         .f-copy {
-            font-size: 0.82rem;
-            color: var(--text-faint);
+            font-size: 0.8rem;
+            color: var(--text-3);
         }
 
-        /* =========================================
+        /* =============================================
            RESPONSIVE
-        ========================================= */
-        @media (max-width: 960px) {
-            .process {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .process::after { display: none; }
+        ============================================= */
+        @media (max-width: 1024px) {
+            /* On tablet/mobile: single column, visual hidden, stats move below CTAs */
+            .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+            .hero-visual { display: none; }
+            h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); }
+            .hero-sub { max-width: 600px; }
 
-            .benefits {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
+            /* Stats re-appear below the text column */
+            .hero-text .hero-stats-mobile { display: grid; }
+
+            .kontakt-grid { grid-template-columns: 1fr; gap: 48px; }
+            .trust-panel { position: static; }
+
+            .ueber-inner { grid-template-columns: 1fr; gap: 40px; }
+            .ueber-visual { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
         }
 
         @media (max-width: 768px) {
-            :root { --py: 68px; }
+            :root { --gap: var(--gap-m); }
 
-            .nav-links, .nav-btn { display: none; }
+            .nav-links, .nav-cta { display: none; }
             .ham { display: flex; }
 
-            .services {
-                grid-template-columns: 1fr;
-            }
+            .services-grid { grid-template-columns: 1fr; }
+            .kennzahlen-grid { grid-template-columns: 1fr; }
+            .projekte-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .bento { grid-template-columns: 1fr; }
+            .process-track { grid-template-columns: repeat(2,1fr); }
+            .process-track::after { display: none; }
 
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .f-bottom {
-                flex-direction: column;
-                gap: 8px;
-                text-align: center;
-            }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .f-bottom { flex-direction: column; gap: 8px; text-align: center; }
         }
 
         @media (max-width: 540px) {
-            :root { --py: 56px; }
+            :root { --gap: var(--gap-s); }
+            .wrap { padding: 0 20px; }
 
-            .process {
-                grid-template-columns: 1fr;
-            }
+            h1 { font-size: 2rem; }
+            .hero-inner { padding: 40px 0 36px; }
+            .hero-ctas { flex-direction: column; }
+            .hero-ctas .btn { width: 100%; }
+            .hero-stats { grid-template-columns: repeat(3,1fr); gap: 8px; }
 
-            .hero-h1 { font-size: 2rem; }
-
-            .hero-ctas { flex-direction: column; width: 100%; }
-            .hero-ctas .btn { width: 100%; justify-content: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .process-track { grid-template-columns: 1fr; }
         }
 
     </style>
 </head>
 <body>
 
-<!-- ====================================================
+<!-- ================================================
      NAVIGATION
-===================================================== -->
+================================================= -->
 <nav id="nav" role="navigation" aria-label="Hauptnavigation">
-    <div class="nav-wrap">
-        <a href="#" class="nav-logo">Gatti<span>Media</span></a>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="GattiMedia – Startseite">
+            <img src="bilder/GattimediaNAV.svg" alt="GattiMedia">
+        </a>
 
-        <ul class="nav-links">
+        <ul class="nav-links" role="list">
             <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#projekte">Projekte</a></li>
             <li><a href="#ablauf">Ablauf</a></li>
-            <li><a href="#vorteile">Vorteile</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="#ueber">Über uns</a></li>
+            <li><a href="#kontakt-section">Kontakt</a></li>
         </ul>
 
-        <a href="#kontakt" class="btn btn-primary nav-btn">Kostenloses Erstgespräch</a>
+        <a href="#kontakt-section" class="btn btn-primary nav-cta">Kostenloses Erstgespräch</a>
 
-        <button class="ham" id="hamBtn" aria-label="Menü öffnen" aria-expanded="false">
+        <button class="ham" id="hamBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">
             <span></span><span></span><span></span>
         </button>
     </div>
 </nav>
 
-<!-- Mobile drawer -->
-<div id="nav-drawer" role="dialog" aria-label="Mobile Navigation">
+<!-- Mobile Drawer -->
+<div id="drawer" role="dialog" aria-label="Mobile Navigation" aria-modal="true">
+    <button id="drawerClose" aria-label="Menü schließen">✕</button>
     <a href="#leistungen">Leistungen</a>
+    <a href="#projekte">Projekte</a>
     <a href="#ablauf">Ablauf</a>
-    <a href="#vorteile">Vorteile</a>
-    <a href="#kontakt">Kontakt</a>
-    <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch anfragen</a>
+    <a href="#ueber">Über uns</a>
+    <a href="#kontakt-section">Kontakt</a>
+    <a href="#kontakt-section" class="btn btn-primary">Kostenloses Erstgespräch</a>
 </div>
 
 
-<!-- ====================================================
+<!-- ================================================
      HERO
-===================================================== -->
-<section id="hero">
-    <div class="hero-glow-1"></div>
-    <div class="hero-glow-2"></div>
+================================================= -->
+<section id="hero" aria-labelledby="hero-heading">
+    <!-- Decorative background layers -->
+    <div class="hbg-grid"   aria-hidden="true"></div>
+    <div class="hbg-glow-r" aria-hidden="true"></div>
 
-    <div class="hero-body">
-        <div class="hero-pill">
-            <span class="hero-pill-dot"></span>
-            Instagram &amp; TikTok Agentur für Gastronomie
-        </div>
+    <div class="wrap">
+        <div class="hero-inner">
 
-        <h1 class="hero-h1">
-            Mehr Gäste für dein Restaurant<br>
-            durch <span class="outline">Social Media.</span>
-        </h1>
+            <!-- Text column -->
+            <div class="hero-text">
+                <div class="hero-pill" aria-hidden="true">
+                    <span class="hero-dot"></span>
+                    Social Media Agentur für Unternehmen
+                </div>
 
-        <p class="hero-sub">
-            GattiMedia hilft Gastronomie-Betrieben dabei, mit professionellem Content,
-            klarer Strategie und gezielter Betreuung auf Instagram&nbsp;&amp;&nbsp;TikTok
-            sichtbar zu werden.
-        </p>
+                <h1 id="hero-heading">
+                    Social Media, das dein Unternehmen<br>
+                    <span class="accent-word">sichtbar macht.</span>
+                </h1>
 
-        <div class="hero-ctas">
-            <a href="#kontakt" class="btn btn-primary btn-lg">Kostenloses Erstgespräch anfragen</a>
-            <a href="#leistungen" class="btn btn-outline btn-lg">Unsere Leistungen ansehen</a>
+                <p class="hero-sub">
+                    Wir entwickeln Content, Strategien und Social-Media-Auftritte,
+                    die Aufmerksamkeit erzeugen, Vertrauen schaffen und neue Kunden erreichen.
+                </p>
+
+                <div class="hero-ctas">
+                    <a href="#kontakt-section" class="btn btn-primary">Kostenloses Erstgespräch anfragen</a>
+                    <a href="#leistungen" class="btn btn-outline">Leistungen ansehen</a>
+                </div>
+
+                <!-- Stats visible on mobile (desktop: lives in right column) -->
+                <div class="hero-stats hero-stats-mobile" aria-label="Kennzahlen" style="margin-top:28px;">
+                    <div class="stat-card">
+                        <div class="stat-num">10<span class="plus">+</span></div>
+                        <div class="stat-label">Projekte</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">100<span class="plus">+</span></div>
+                        <div class="stat-label">Inhalte</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" style="font-size:1.2rem;">24h</div>
+                        <div class="stat-label">Antwortzeit</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual column: phone on top, stats below (hidden on mobile) -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="mock-wrap">
+                    <!-- Realistic Phone Mockup -->
+                    <div class="mock-phone">
+                        <div class="phone-btn phone-silent"></div>
+                        <div class="phone-btn phone-vol-up"></div>
+                        <div class="phone-btn phone-vol-down"></div>
+                        <div class="phone-btn phone-power"></div>
+                        <div class="phone-screen">
+                            <div class="phone-island"></div>
+                            <img src="bilder/image.png" alt="Social Media Content" class="phone-screen-img">
+                        </div>
+                    </div>
+
+                    <!-- Floating stat: Aufrufe -->
+                    <div class="bubble bubble-views">
+                        <div class="bubble-label">Aufrufe</div>
+                        <div class="bubble-val">5 Mio<span class="up">+</span></div>
+                    </div>
+                </div>
+
+                <!-- Stats directly below phone -->
+                <div class="hero-stats" aria-label="Kennzahlen">
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-0">10<span class="plus">+</span></div>
+                        <div class="stat-label">Projekte</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-1">100<span class="plus">+</span></div>
+                        <div class="stat-label">Inhalte</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-2" style="font-size:1.2rem;">24h</div>
+                        <div class="stat-label">Antwortzeit</div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
-    <div class="hero-line"></div>
+    <div class="hero-divider" aria-hidden="true"></div>
 </section>
 
 
-<!-- ====================================================
+<!-- ================================================
      LEISTUNGEN
-===================================================== -->
-<section id="leistungen" class="section">
-    <div class="container">
-        <div class="s-head">
-            <span class="label">Was wir tun</span>
-            <h2 class="h2">Unsere Leistungen</h2>
-            <p class="lead">Alles, was dein Restaurant für einen professionellen und wirksamen Auftritt auf Social Media braucht.</p>
+================================================= -->
+<section id="leistungen" class="section" aria-labelledby="leistungen-heading">
+    <div class="wrap">
+        <div class="s-head" data-reveal>
+            <span class="eyebrow">Was wir tun</span>
+            <h2 id="leistungen-heading">Unsere Leistungen</h2>
+            <p class="lead">Alles, was dein Unternehmen für einen professionellen und wirksamen Social-Media-Auftritt braucht.</p>
         </div>
 
-        <div class="services">
+        <div class="services-grid">
 
-            <div class="svc">
-                <div class="svc-icon">
+            <div class="svc svc--content" data-reveal>
+                <div class="svc-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+                        <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M8 10l4-4 4 4"/><path d="M12 6v8"/><path d="M8 18h8"/>
                     </svg>
                 </div>
-                <h3 class="svc-title">Content für dein Restaurant</h3>
-                <p class="svc-text">Wir erstellen professionelle Inhalte, die dein Restaurant authentisch präsentieren und Lust auf einen Besuch machen.</p>
+                <h3 class="svc-title">Content-Produktion</h3>
+                <p class="svc-text">Wir entwickeln und produzieren Reels, Videos, Posts und Storys, die zu deiner Marke passen und Aufmerksamkeit erzeugen.</p>
+                <ul class="svc-points">
+                    <li>Reels und Kurzvideos</li>
+                    <li>Posts und Storys</li>
+                    <li>Schnitt und Untertitel</li>
+                </ul>
             </div>
 
-            <div class="svc">
-                <div class="svc-icon">
+            <div class="svc svc--strategy" data-reveal="d1">
+                <div class="svc-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
                     </svg>
                 </div>
-                <h3 class="svc-title">Social Media Strategie</h3>
-                <p class="svc-text">Wir entwickeln eine klare Strategie, damit dein Auftritt nicht zufällig wirkt, sondern gezielt neue Gäste anspricht.</p>
+                <h3 class="svc-title">Social-Media-Strategie</h3>
+                <p class="svc-text">Wir schaffen eine klare inhaltliche Ausrichtung, damit dein Auftritt professionell, einheitlich und zielgerichtet wirkt.</p>
+                <ul class="svc-points">
+                    <li>Zielgruppenanalyse</li>
+                    <li>Content-Planung</li>
+                    <li>Themen und Formate</li>
+                </ul>
             </div>
 
-            <div class="svc">
-                <div class="svc-icon">
+            <div class="svc svc--social" data-reveal="d2">
+                <div class="svc-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>
                     </svg>
                 </div>
                 <h3 class="svc-title">Instagram &amp; TikTok Betreuung</h3>
-                <p class="svc-text">Wir übernehmen Planung, Posting und Optimierung deiner Inhalte, damit du dich auf dein Tagesgeschäft konzentrieren kannst.</p>
+                <p class="svc-text">Wir übernehmen Themenplanung, Content-Erstellung, Veröffentlichung und laufende Optimierung deiner Kanäle.</p>
+                <ul class="svc-points">
+                    <li>Redaktionsplanung</li>
+                    <li>Veröffentlichung</li>
+                    <li>Performance-Optimierung</li>
+                </ul>
             </div>
 
-            <div class="svc">
-                <div class="svc-icon">
+            <div class="svc svc--ads" data-reveal="d3">
+                <div class="svc-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                     </svg>
                 </div>
-                <h3 class="svc-title">Werbeanzeigen</h3>
-                <p class="svc-text">Mit gezielten Anzeigen erreichen wir Menschen in deiner Umgebung und bringen mehr Aufmerksamkeit auf dein Restaurant.</p>
+                <h3 class="svc-title">Performance Marketing</h3>
+                <p class="svc-text">Mit gezielten Werbeanzeigen bringen wir deine Inhalte vor die richtigen Menschen und unterstützen deine Unternehmensziele.</p>
+                <ul class="svc-points">
+                    <li>Kampagnenaufbau</li>
+                    <li>Zielgruppen</li>
+                    <li>Auswertung und Optimierung</li>
+                </ul>
             </div>
 
         </div>
@@ -829,167 +1771,456 @@
 </section>
 
 
-<!-- ====================================================
-     ABLAUF
-===================================================== -->
-<section id="ablauf" class="section">
-    <div class="container">
-        <div class="s-head">
-            <span class="label">Unser Prozess</span>
-            <h2 class="h2">So arbeiten wir</h2>
-            <p class="lead">Vom ersten Gespräch bis zur messbaren Reichweite – strukturiert, transparent und auf dein Restaurant zugeschnitten.</p>
+<!-- ================================================
+     PROJEKTE
+================================================= -->
+<section id="projekte" class="section section-alt" aria-labelledby="projekte-heading">
+    <div class="wrap">
+        <div class="s-head" data-reveal>
+            <span class="eyebrow">Ausgewählte Projekte</span>
+            <h2 id="projekte-heading">Content, der nicht nur gut aussieht.</h2>
+            <p class="lead" style="margin: 0 auto;">Ein Einblick in ausgewählte Inhalte, Kampagnen und Social-Media-Auftritte unserer Kunden.</p>
         </div>
 
-        <div class="process">
+        <div class="projekte-grid">
 
-            <div class="step">
-                <span class="step-num">01</span>
-                <h3 class="step-title">Analyse &amp; Zieldefinition</h3>
-                <p class="step-text">Wir schauen uns deinen aktuellen Auftritt an und definieren klare Ziele.</p>
-            </div>
-
-            <div class="step">
-                <span class="step-num">02</span>
-                <h3 class="step-title">Strategie &amp; Setup</h3>
-                <p class="step-text">Wir legen fest, welche Inhalte, Kanäle und Maßnahmen für dein Restaurant sinnvoll sind.</p>
-            </div>
-
-            <div class="step">
-                <span class="step-num">03</span>
-                <h3 class="step-title">Umsetzung &amp; Optimierung</h3>
-                <p class="step-text">Wir erstellen Content, veröffentlichen Beiträge und verbessern laufend die Ergebnisse.</p>
-            </div>
-
-            <div class="step">
-                <span class="step-num">04</span>
-                <h3 class="step-title">Skalierung &amp; Reporting</h3>
-                <p class="step-text">Wir werten die Performance aus und bauen funktionierende Maßnahmen weiter aus.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- ====================================================
-     VORTEILE
-===================================================== -->
-<section id="vorteile" class="section">
-    <div class="container">
-        <div class="benefits">
-
-            <div class="benefits-lhs">
-                <span class="label">Dein Vorteil</span>
-                <h2 class="h2">Warum GattiMedia?</h2>
-                <p class="lead">
-                    Wir sind keine Generalisten. Wir arbeiten ausschließlich mit
-                    Gastronomie-Betrieben – und genau das macht den Unterschied.
-                </p>
-            </div>
-
-            <ul class="benefit-list">
-
-                <li class="bi">
-                    <span class="bi-check">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
-                    <div class="bi-body">
-                        <strong>Spezialisierung auf Gastronomie</strong>
-                        Wir kennen die Bedürfnisse von Restaurants und sprechen die Sprache deiner Gäste.
+            <article class="projekt-card" data-reveal>
+                <div class="projekt-thumb">
+                    <!-- Cafe Malina logo as visual -->
+                    <img src="bilder/cafemalina.svg" alt="Cafe Malina Logo">
+                </div>
+                <div class="projekt-body">
+                    <div class="projekt-tags">
+                        <span class="projekt-tag">Gastronomie</span>
+                        <span class="projekt-tag">Content-Produktion</span>
                     </div>
-                </li>
+                    <h3 class="projekt-name">Cafe Malina</h3>
+                    <p class="projekt-desc">Aufbau und laufende Betreuung des Instagram-Auftritts. Entwicklung eines konsistenten Content-Konzepts mit regelmäßigen Reels, Posts und Storys.</p>
+                </div>
+            </article>
 
-                <li class="bi">
-                    <span class="bi-check">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
-                    <div class="bi-body">
-                        <strong>Professioneller Auftritt statt zufälliger Posts</strong>
-                        Eine klare Linie, die Vertrauen schafft und dein Restaurant von anderen abhebt.
+            <article class="projekt-card" data-reveal="d1">
+                <div class="projekt-thumb">
+                    <!-- ParkCards logo as visual -->
+                    <img src="bilder/ParkCard.svg" alt="ParkCards Logo">
+                </div>
+                <div class="projekt-body">
+                    <div class="projekt-tags">
+                        <span class="projekt-tag">E-Commerce</span>
+                        <span class="projekt-tag">Social Media Content</span>
                     </div>
-                </li>
+                    <h3 class="projekt-name">ParkCards</h3>
+                    <p class="projekt-desc">Social-Media-Content-Produktion für eine E-Commerce-Marke. Entwicklung von Format-Konzepten für Instagram und TikTok mit Fokus auf Produktpräsentation.</p>
+                </div>
+            </article>
 
-                <li class="bi">
-                    <span class="bi-check">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
-                    <div class="bi-body">
-                        <strong>Mehr Sichtbarkeit in deiner Umgebung</strong>
-                        Wir erreichen gezielt Menschen, die in deiner Nähe essen gehen möchten.
+            <article class="projekt-card" data-reveal="d2">
+                <div class="projekt-thumb">
+                    <img src="bilder/ombrie.svg" alt="Ombrie Logo">
+                </div>
+                <div class="projekt-body">
+                    <div class="projekt-tags">
+                        <span class="projekt-tag">Online-Marketing</span>
+                        <span class="projekt-tag">Strategie</span>
                     </div>
-                </li>
+                    <h3 class="projekt-name">Ombrie</h3>
+                    <p class="projekt-desc">Entwicklung einer klaren Social-Media-Strategie inklusive Zielgruppenanalyse, Positionierung und strukturiertem Redaktionsplan für nachhaltiges Wachstum auf Instagram und TikTok.</p>
+                </div>
+            </article>
 
-                <li class="bi">
-                    <span class="bi-check">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
-                    <div class="bi-body">
-                        <strong>Klare Strategie statt blindem Content</strong>
-                        Jeder Post hat einen Zweck – mehr Anfragen, Reservierungen und volle Tische.
-                    </div>
-                </li>
-
-                <li class="bi">
-                    <span class="bi-check">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </span>
-                    <div class="bi-body">
-                        <strong>Fokus auf Anfragen, Reservierungen und volle Tische</strong>
-                        Wir messen, was funktioniert – und bauen planbar darauf auf.
-                    </div>
-                </li>
-
-            </ul>
         </div>
     </div>
 </section>
 
 
-<!-- ====================================================
-     CTA
-===================================================== -->
-<section id="cta">
-    <div class="cta-bg-glow"></div>
-    <div class="cta-body">
-        <h2 class="cta-h2">Bereit für mehr Sichtbarkeit?</h2>
-        <p class="cta-text">
-            Lass uns gemeinsam herausfinden, wie dein Restaurant über Social Media
-            planbar mehr Aufmerksamkeit und neue Gäste gewinnen kann.
+<!-- ================================================
+     ZWISCHEN-CTA
+================================================= -->
+<section id="cta" aria-labelledby="cta-heading">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="cta-body" data-reveal>
+        <span class="eyebrow">Jetzt starten</span>
+        <h2 id="cta-heading">Bereit für einen stärkeren Social-Media-Auftritt?</h2>
+        <p class="lead">
+            Lass uns gemeinsam herausfinden, wie dein Unternehmen mit professionellem Content mehr Sichtbarkeit und relevante Anfragen erzielen kann.
         </p>
-        <a href="#kontakt" class="btn btn-primary btn-lg">Kostenloses Erstgespräch anfragen</a>
+        <a href="#kontakt-section" class="btn btn-primary">Kostenloses Erstgespräch anfragen</a>
     </div>
 </section>
 
 
-<!-- ====================================================
+<!-- ================================================
+     REZENSIONEN
+================================================= -->
+<section id="rezensionen" class="section" aria-labelledby="rezensionen-heading">
+    <div class="wrap">
+        <div class="s-head" data-reveal>
+            <span class="eyebrow">Kundenstimmen</span>
+            <h2 id="rezensionen-heading">Was unsere Kunden sagen</h2>
+        </div>
+
+        <div class="reviews-grid">
+
+            <article class="review-card" data-reveal>
+                <div class="review-quote-mark" aria-hidden="true">"</div>
+                <p class="review-text">GattiMedia hat unseren Instagram-Auftritt komplett transformiert. Die Reichweite ist explodiert und wir bekommen täglich neue Anfragen über Social Media. Absolut empfehlenswert!</p>
+                <div class="review-meta">
+                    <img src="bilder/cafemalina.svg" alt="Cafe Malina" class="review-avatar">
+                    <div>
+                        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                        <p class="review-name">Cafe Malina</p>
+                        <p class="review-industry">Gastronomie · Content-Produktion</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="review-card" data-reveal="d1">
+                <div class="review-quote-mark" aria-hidden="true">"</div>
+                <p class="review-text">Seit der Zusammenarbeit mit GattiMedia haben wir eine deutlich stärkere Online-Präsenz. Der Content ist professionell, die Kommunikation top und die Ergebnisse sprechen für sich.</p>
+                <div class="review-meta">
+                    <img src="bilder/ParkCard.svg" alt="ParkCards" class="review-avatar">
+                    <div>
+                        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                        <p class="review-name">ParkCards</p>
+                        <p class="review-industry">E-Commerce · Social Media Content</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="review-card" data-reveal="d2">
+                <div class="review-quote-mark" aria-hidden="true">"</div>
+                <p class="review-text">GattiMedia hat unsere Social-Media-Strategie von Grund auf neu ausgerichtet. Die klare Positionierung und der strukturierte Redaktionsplan haben uns geholfen, unsere Zielgruppe gezielt anzusprechen und nachhaltig zu wachsen.</p>
+                <div class="review-meta">
+                    <img src="bilder/ombrie.svg" alt="Ombrie" class="review-avatar">
+                    <div>
+                        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★</div>
+                        <p class="review-name">Ombrie</p>
+                        <p class="review-industry">Online-Marketing · Strategie</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
+     ABLAUF
+================================================= -->
+<section id="ablauf" class="section section-alt" aria-labelledby="ablauf-heading">
+    <div class="wrap">
+        <div class="s-head" data-reveal>
+            <span class="eyebrow">Unser Prozess</span>
+            <h2 id="ablauf-heading">So arbeiten wir</h2>
+            <p class="lead">Vom ersten Gespräch bis zur laufenden Optimierung – strukturiert, transparent und passend zu deinem Unternehmen.</p>
+        </div>
+
+        <div class="process-track">
+
+            <div class="step" data-reveal>
+                <span class="step-num" aria-hidden="true">01</span>
+                <h3 class="step-title">Analyse &amp; Zielsetzung</h3>
+                <p class="step-text">Wir analysieren deinen aktuellen Auftritt, deine Zielgruppe und deine wichtigsten Unternehmensziele.</p>
+            </div>
+
+            <div class="step" data-reveal="d1">
+                <span class="step-num" aria-hidden="true">02</span>
+                <h3 class="step-title">Strategie &amp; Planung</h3>
+                <p class="step-text">Wir entwickeln Themen, Formate und einen klaren Redaktionsplan für deine Marke.</p>
+            </div>
+
+            <div class="step" data-reveal="d2">
+                <span class="step-num" aria-hidden="true">03</span>
+                <h3 class="step-title">Content &amp; Umsetzung</h3>
+                <p class="step-text">Wir produzieren die vereinbarten Inhalte und übernehmen auf Wunsch die Veröffentlichung.</p>
+            </div>
+
+            <div class="step" data-reveal="d3">
+                <span class="step-num" aria-hidden="true">04</span>
+                <h3 class="step-title">Optimierung &amp; Reporting</h3>
+                <p class="step-text">Wir analysieren die Performance und verbessern Inhalte und Maßnahmen kontinuierlich.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
+     VORTEILE
+================================================= -->
+<section id="vorteile" class="section" aria-labelledby="vorteile-heading">
+    <div class="wrap">
+        <div class="s-head" data-reveal>
+            <span class="eyebrow">Dein Vorteil</span>
+            <h2 id="vorteile-heading">Warum GattiMedia?</h2>
+            <p class="lead">Wir verbinden kreative Content-Produktion mit klarer Strategie und zuverlässiger Umsetzung.</p>
+        </div>
+
+        <div class="bento">
+
+            <div class="bento-card" data-reveal>
+                <div class="bento-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                </div>
+                <h3 class="bento-title">Content mit klarer Richtung</h3>
+                <p class="bento-text">Wir produzieren nicht einfach wahllos Beiträge. Jeder Inhalt verfolgt ein konkretes Ziel und ist auf deine Zielgruppe ausgerichtet.</p>
+            </div>
+
+            <div class="bento-card" data-reveal="d1">
+                <div class="bento-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                </div>
+                <h3 class="bento-title">Professioneller Markenauftritt</h3>
+                <p class="bento-text">Einheitliche Inhalte schaffen Vertrauen und sorgen für einen starken Wiedererkennungswert über alle Kanäle hinweg.</p>
+            </div>
+
+            <div class="bento-card" data-reveal="d2">
+                <div class="bento-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3 class="bento-title">Direkte Zusammenarbeit</h3>
+                <p class="bento-text">Kurze Kommunikationswege, transparente Abläufe und ein fester Ansprechpartner – kein Agentur-Overhead, keine Umwege.</p>
+            </div>
+
+            <div class="bento-card" data-reveal="d3">
+                <div class="bento-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <h3 class="bento-title">Strategie statt Zufall</h3>
+                <p class="bento-text">Themen, Formate und Veröffentlichungen werden geplant und laufend auf Basis echter Daten optimiert.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
+     ÜBER UNS
+================================================= -->
+<section id="ueber" aria-labelledby="ueber-heading">
+    <div class="wrap">
+        <div class="ueber-inner">
+
+            <div class="ueber-text" data-reveal>
+                <span class="eyebrow">Über uns</span>
+                <h2 id="ueber-heading">Social Media mit Strategie und Persönlichkeit.</h2>
+                <p class="lead">
+                    GattiMedia entwickelt Social-Media-Auftritte für Unternehmen, die professionell sichtbar werden möchten. Wir verbinden kreative Content-Produktion mit klarer Planung, direkter Kommunikation und kontinuierlicher Optimierung.
+                </p>
+                <div class="ueber-highlights">
+                    <div class="uh"><span class="uh-dot"></span> Klare Strategien statt wahllosem Posten</div>
+                    <div class="uh"><span class="uh-dot"></span> Persönliche Betreuung mit kurzem Draht</div>
+                    <div class="uh"><span class="uh-dot"></span> Content, der zu deiner Marke passt</div>
+                    <div class="uh"><span class="uh-dot"></span> Messbare Ergebnisse statt leerer Versprechen</div>
+                </div>
+            </div>
+
+            <!-- REPLACE: Insert a real founder/team photo here -->
+            <div class="ueber-visual" data-reveal="d1">
+                <img src="bilder/gattimediaKI.png" alt="GattiMedia Team">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
+     KONTAKT
+================================================= -->
+<section id="kontakt-section" class="section section-alt" aria-labelledby="kontakt-heading">
+    <div class="wrap">
+        <div class="kontakt-grid">
+
+            <!-- Form column -->
+            <div>
+                <div class="kontakt-head" data-reveal>
+                    <span class="eyebrow">Kontakt</span>
+                    <h2 id="kontakt-heading">Kostenloses Erstgespräch anfragen</h2>
+                    <p class="lead">Kostenlos und unverbindlich – wir melden uns innerhalb von 24 Stunden.</p>
+                </div>
+
+                <form class="form" id="kontaktForm" action="https://formspree.io/f/mzdqdoyd" method="POST" novalidate>
+
+                    <div class="form-row">
+                        <div class="fg">
+                            <label for="name">Name <span aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="Max Mustermann" required autocomplete="name">
+                            <span class="field-error" id="name-error" role="alert" aria-live="polite"></span>
+                        </div>
+                        <div class="fg">
+                            <label for="email">E-Mail <span aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="max@unternehmen.de" required autocomplete="email">
+                            <span class="field-error" id="email-error" role="alert" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="fg">
+                            <label for="unternehmen">Unternehmen</label>
+                            <input type="text" id="unternehmen" name="unternehmen" placeholder="Dein Unternehmen" autocomplete="organization">
+                        </div>
+                        <div class="fg">
+                            <label for="telefon">Telefonnummer</label>
+                            <input type="tel" id="telefon" name="telefon" placeholder="+49 123 456789" autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label for="leistung">Gewünschte Leistung</label>
+                        <select id="leistung" name="leistung">
+                            <option value="" disabled selected>Bitte wählen</option>
+                            <option value="Content-Produktion">Content-Produktion</option>
+                            <option value="Social-Media-Betreuung">Social-Media-Betreuung</option>
+                            <option value="Strategie">Strategie</option>
+                            <option value="Werbeanzeigen">Werbeanzeigen</option>
+                            <option value="Noch unsicher">Noch unsicher</option>
+                        </select>
+                    </div>
+
+                    <div class="fg">
+                        <label for="nachricht">Nachricht</label>
+                        <textarea id="nachricht" name="nachricht" placeholder="Erzähl uns kurz von deinem Unternehmen und was du dir vorstellst …"></textarea>
+                    </div>
+
+                    <div class="fg">
+                        <div class="privacy-row">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label class="privacy-label" for="privacy">
+                                Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zum Zweck der Kontaktaufnahme zu. <span aria-hidden="true">*</span>
+                            </label>
+                        </div>
+                        <span class="field-error" id="privacy-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Anfrage absenden</button>
+                    </div>
+
+                </form>
+
+                <div class="form-success" id="formSuccess" role="alert">
+                    <div class="form-success-icon" aria-hidden="true">✓</div>
+                    <h3>Nachricht erhalten!</h3>
+                    <p style="color:var(--text-2);">Vielen Dank für deine Anfrage. Wir melden uns innerhalb von 24 Stunden bei dir.</p>
+                </div>
+            </div>
+
+            <!-- Trust panel column -->
+            <aside class="trust-panel" data-reveal="d1" aria-label="Vorteile des Erstgesprächs">
+                <p class="trust-panel-title">Das erwartet dich</p>
+
+                <div class="trust-items">
+                    <div class="trust-item">
+                        <div class="trust-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="trust-body">
+                            <strong>Kostenlos und unverbindlich</strong>
+                            <span>Kein Risiko, kein Kleingedrucktes.</span>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="trust-body">
+                            <strong>Antwort innerhalb von 24 Stunden</strong>
+                            <span>Wir melden uns schnell bei dir.</span>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="trust-body">
+                            <strong>Persönliches Erstgespräch</strong>
+                            <span>Direkt mit einem Ansprechpartner.</span>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <div class="trust-body">
+                            <strong>Individuelle Empfehlung</strong>
+                            <span>Wir analysieren deine Situation.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <div class="trust-contact">
+                    Du erreichst uns auch direkt:<br>
+                    <a href="mailto:info@gattimedia.de">info@gattimedia.de</a><br>
+                    <a href="tel:+491733682135">+49 173 368 2135</a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================
      FOOTER
-===================================================== -->
+================================================= -->
 <footer id="footer">
-    <div id="kontakt"></div>
-    <div class="container">
+    <div class="wrap">
         <div class="footer-grid">
 
             <div>
-                <div class="f-logo">Gatti<span>Media</span></div>
-                <p class="f-tag">Social Media Betreuung für Gastronomie.<br>Mehr Sichtbarkeit. Mehr Gäste. Mehr Umsatz.</p>
+                <div class="f-logo">
+                    <img src="bilder/GattimediaNAV.svg" alt="GattiMedia">
+                </div>
+                <p class="f-claim">Professioneller Social-Media-Content für Unternehmen und Marken.</p>
+                <p class="f-tagline">Sichtbarkeit. Vertrauen. Wachstum.</p>
             </div>
 
             <div>
                 <p class="f-col-head">Navigation</p>
                 <ul class="f-links">
                     <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#projekte">Projekte</a></li>
                     <li><a href="#ablauf">Ablauf</a></li>
-                    <li><a href="#vorteile">Vorteile</a></li>
-                    <li><a href="#cta">Kontakt</a></li>
+                    <li><a href="#ueber">Über uns</a></li>
+                    <li><a href="#kontakt-section">Kontakt</a></li>
                 </ul>
             </div>
 
             <div>
                 <p class="f-col-head">Rechtliches</p>
                 <ul class="f-links">
-                    <li><a href="#impressum">Impressum</a></li>
-                    <li><a href="#datenschutz">Datenschutz</a></li>
-                    <li><a href="#kontakt">Kontakt</a></li>
+                    <li><a href="impressum.html">Impressum</a></li>
+                    <li><a href="datenschutz.html">Datenschutz</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="f-col-head">Social Media</p>
+                <ul class="f-links">
+                    <li><a href="https://www.instagram.com/gattimedia" target="_blank" rel="noopener noreferrer" aria-label="GattiMedia auf Instagram">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@gattimedia" target="_blank" rel="noopener noreferrer" aria-label="GattiMedia auf TikTok">TikTok</a></li>
                 </ul>
             </div>
 
@@ -997,43 +2228,170 @@
 
         <div class="f-bottom">
             <p class="f-copy">© 2026 GattiMedia. Alle Rechte vorbehalten.</p>
-            <p class="f-copy">Social Media Betreuung für Gastronomie</p>
+            <p class="f-copy"><a href="impressum.html" style="color:inherit;">Impressum</a> · <a href="datenschutz.html" style="color:inherit;">Datenschutz</a></p>
         </div>
     </div>
 </footer>
 
 
-<!-- ====================================================
+<!-- ================================================
      JAVASCRIPT
-===================================================== -->
+================================================= -->
 <script>
-    // Mobile menu toggle
+    /* ---- Mobile menu ---- */
     const hamBtn = document.getElementById('hamBtn');
-    const drawer = document.getElementById('nav-drawer');
+    const drawer = document.getElementById('drawer');
+    const drawerClose = document.getElementById('drawerClose');
+
+    function openDrawer() {
+        drawer.classList.add('open');
+        hamBtn.classList.add('open');
+        hamBtn.setAttribute('aria-expanded', 'true');
+        drawerClose.focus();
+    }
+    function closeDrawer() {
+        drawer.classList.remove('open');
+        hamBtn.classList.remove('open');
+        hamBtn.setAttribute('aria-expanded', 'false');
+        hamBtn.focus();
+    }
 
     hamBtn.addEventListener('click', () => {
-        const isOpen = drawer.classList.toggle('is-open');
-        hamBtn.classList.toggle('is-open');
-        hamBtn.setAttribute('aria-expanded', isOpen);
+        drawer.classList.contains('open') ? closeDrawer() : openDrawer();
     });
+    drawerClose.addEventListener('click', closeDrawer);
 
-    // Close on drawer link click
-    drawer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            drawer.classList.remove('is-open');
-            hamBtn.classList.remove('is-open');
-            hamBtn.setAttribute('aria-expanded', 'false');
-        });
-    });
+    drawer.querySelectorAll('a').forEach(link => link.addEventListener('click', closeDrawer));
 
-    // Close mobile menu on outside click
     document.addEventListener('click', e => {
-        if (!drawer.contains(e.target) && !hamBtn.contains(e.target)) {
-            drawer.classList.remove('is-open');
-            hamBtn.classList.remove('is-open');
-            hamBtn.setAttribute('aria-expanded', 'false');
+        if (drawer.classList.contains('open') && !drawer.contains(e.target) && !hamBtn.contains(e.target)) {
+            closeDrawer();
         }
     });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
+
+    /* ---- Scroll reveal ---- */
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ---- Stats counter ---- */
+    const STATS = [
+        { id: 'stat-0', target: 10,  suffix: '<span class="plus">+</span>',  label: ' Projekte', duration: 1200 },
+        { id: 'stat-1', target: 100, suffix: '<span class="plus">+</span>',  label: '',          duration: 1600 },
+    ];
+
+    function animateCount(el, target, suffix, duration) {
+        const start = performance.now();
+        const update = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.innerHTML = Math.floor(eased * target) + suffix;
+            if (t < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+    }
+
+    const statsObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            statsObs.disconnect();
+            setTimeout(() => {
+                STATS.forEach(s => {
+                    const el = document.getElementById(s.id);
+                    if (el) animateCount(el, s.target, s.suffix, s.duration);
+                });
+            }, 150);
+        }
+    }, { threshold: 0.5 });
+
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) statsObs.observe(statsEl);
+
+    /* ---- Contact form ---- */
+    const kontaktForm = document.getElementById('kontaktForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function validateField(input) {
+        const id = input.id;
+        const errorEl = document.getElementById(id + '-error');
+        if (!errorEl) return true;
+        if (input.required && !input.value.trim()) {
+            input.classList.add('error');
+            errorEl.textContent = 'Dieses Feld ist erforderlich.';
+            return false;
+        }
+        if (input.type === 'email' && input.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+            input.classList.add('error');
+            errorEl.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+            return false;
+        }
+        input.classList.remove('error');
+        errorEl.textContent = '';
+        return true;
+    }
+
+    if (kontaktForm) {
+        kontaktForm.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('blur', () => validateField(el));
+            el.addEventListener('input', () => {
+                if (el.classList.contains('error')) validateField(el);
+            });
+        });
+
+        kontaktForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate required fields
+            const nameOk = validateField(document.getElementById('name'));
+            const emailOk = validateField(document.getElementById('email'));
+
+            const privacyCb = document.getElementById('privacy');
+            const privacyErr = document.getElementById('privacy-error');
+            let privacyOk = true;
+            if (!privacyCb.checked) {
+                privacyErr.textContent = 'Bitte stimme der Datenschutzerklärung zu.';
+                privacyOk = false;
+            } else {
+                privacyErr.textContent = '';
+            }
+
+            if (!nameOk || !emailOk || !privacyOk) return;
+
+            const btn = kontaktForm.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Wird gesendet …';
+
+            try {
+                const res = await fetch(kontaktForm.action, {
+                    method: 'POST',
+                    body: new FormData(kontaktForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    kontaktForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = 'Anfrage absenden';
+                    alert('Fehler beim Senden. Bitte versuche es erneut.');
+                }
+            } catch {
+                btn.disabled = false;
+                btn.textContent = 'Anfrage absenden';
+                alert('Fehler beim Senden. Bitte versuche es erneut.');
+            }
+        });
+    }
 </script>
 
 </body>
